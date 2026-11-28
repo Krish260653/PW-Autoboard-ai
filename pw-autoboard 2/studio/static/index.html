@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PW AutoBoard — Physics Wallah AI Annotation Studio</title>
+  <style>
+    :root {
+      --bg: #0c0d12;
+      --surface: #14161f;
+      --surface-2: #1b1e2b;
+      --border: #2a2f42;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pw-indigo: #5a4bda;
+      --pw-indigo-hover: #4b3cc4;
+      --pw-gold: #f59e0b;
+      --pw-green: #16a34a;
+      --pw-glow: rgba(90, 75, 218, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, rgba(90, 75, 218, 0.12), transparent 40%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(20, 22, 31, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .pw-logo {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #0f1117; border: 2px solid #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-weight: 700; font-size: 13px;
+      letter-spacing: -0.5px; color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.12);
+    }
+    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .badge {
+      font-size: 11px; padding: 3px 10px; border-radius: 999px;
+      background: var(--pw-glow); color: #c4b5fd; border: 1px solid rgba(90, 75, 218, 0.5);
+      font-weight: 600;
+    }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .status { font-size: 12px; color: var(--muted); }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      gap: 16px;
+      padding: 16px 24px;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    .file-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface-2); border: 1px dashed #3b425c; border-radius: 8px;
+      padding: 7px 12px; font-size: 12px; cursor: pointer; transition: border-color 0.15s;
+    }
+    .file-pill:hover { border-color: var(--pw-indigo); }
+    .file-pill input { display: none; }
+    label.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; }
+    button {
+      background: var(--pw-indigo); color: white; border: none; border-radius: 8px;
+      padding: 8px 14px; font-weight: 600; font-size: 12px; cursor: pointer;
+      transition: background 0.15s, transform 0.1s, opacity 0.15s;
+    }
+    button:hover { background: var(--pw-indigo-hover); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.gold { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    button.gold:hover { background: rgba(245, 158, 11, 0.26); }
+    button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    button.success { background: var(--pw-green); }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #08090d;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+
+    .transcript-strip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      min-height: 46px;
+      max-height: 82px;
+      overflow-y: auto;
+    }
+    .transcript-strip .word { display: inline-block; margin-right: 4px; transition: color 0.1s; }
+    .transcript-strip .word.spoken { color: #e2e8f0; }
+    .transcript-strip .word.current { color: #fbbf24; font-weight: 700; text-decoration: underline; }
+
+    .player-controls { display: flex; align-items: center; gap: 12px; }
+    audio { flex: 1; height: 36px; }
+
+    .events-list {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .event-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .event-item:hover { border-color: #475569; }
+    .event-item.active {
+      border-color: var(--pw-gold);
+      background: rgba(245, 158, 11, 0.08);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+    }
+    .event-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-weight: 600; }
+    .event-kind { color: #c4b5fd; font-family: monospace; font-size: 11px; }
+    .event-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+    .field-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+    .event-row input,
+    .event-row textarea {
+      background: #0b0d14;
+      border: 1px solid #3f4763;
+      color: #f8fafc;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      width: 100%;
+      min-width: 0;
+    }
+    .event-row textarea {
+      min-height: 54px;
+      line-height: 1.45;
+      resize: vertical;
+      font-size: 13.5px;
+      padding: 9px 11px;
+    }
+    .event-row input:focus,
+    .event-row textarea:focus {
+      outline: none;
+      border-color: var(--pw-indigo);
+      box-shadow: 0 0 0 2px var(--pw-glow);
+    }
+    .math-preview {
+      background: rgba(90, 75, 218, 0.12);
+      border: 1px solid rgba(90, 75, 218, 0.32);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 15px;
+      color: #f8fafc;
+      letter-spacing: 0.2px;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .shape-pill {
+      font-size: 11px;
+      color: #64748b;
+      background: #0b0d14;
+      border: 1px dashed #2a2f42;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+    @media (max-width: 1080px) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="pw-logo">PW</div>
+      <div>
+        <div class="brand-title">PW AutoBoard</div>
+        <div class="brand-sub">Automated Pedagogical Annotation Studio</div>
+      </div>
+      <span class="badge">Scene Graph Engine v1.0</span>
+    </div>
+    <div class="header-right">
+      <span class="status" id="statusText">Upload Slide + Audio or load the PW Sample</span>
+      <button id="sampleBtn" class="gold">Load PW Sample</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="toolbar">
+        <label class="file-pill">
+          <span>Slide Image</span>
+          <input type="file" id="imageInput" accept="image/*,.png,.jpg,.jpeg,.webp,.bmp,.gif" />
+          <strong id="imageName" style="color:#c4b5fd">Choose...</strong>
+        </label>
+        <label class="file-pill">
+          <span>Teacher Audio (optional)</span>
+          <input type="file" id="audioInput" accept="audio/*,.mp3,.wav,.m4a,.mpeg,.ogg,.webm" />
+          <strong id="audioName" style="color:#c4b5fd">Auto-voice</strong>
+        </label>
+        <label class="toggle"><input type="checkbox" id="autoCrop" checked /> Auto-crop slide</label>
+        <label class="toggle"><input type="checkbox" id="enableDiagram" /> Mini diagram</label>
+        <label class="toggle"><input type="checkbox" id="showZones" /> Show zones</label>
+        <button id="analyzeBtn">Analyze &amp; Sync</button>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="boardCanvas" width="1280" height="720"></canvas>
+      </div>
+
+      <div class="transcript-strip" id="transcriptStrip">
+        Word-level synced transcript will appear here after analysis...
+      </div>
+
+      <div class="player-controls">
+        <audio id="audioPlayer" controls></audio>
+        <button id="renderBtn" class="success" disabled>Render MP4</button>
+        <a id="downloadLink" style="display:none; color:#4ade80; font-size:13px; font-weight:600;" download>Download MP4</a>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:14px;">Pedagogical Scene Graph</h3>
+        <button id="applyEditsBtn" class="secondary" style="padding:5px 10px; font-size:12px;" disabled>Apply Edits</button>
+      </div>
+      <div class="events-list" id="eventsList"></div>
+    </aside>
+  </main>
+
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const audioInput = document.getElementById("audioInput");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const sampleBtn = document.getElementById("sampleBtn");
+    const renderBtn = document.getElementById("renderBtn");
+    const applyEditsBtn = document.getElementById("applyEditsBtn");
+    const downloadLink = document.getElementById("downloadLink");
+    const statusText = document.getElementById("statusText");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const canvas = document.getElementById("boardCanvas");
+    const ctx = canvas.getContext("2d");
+    const eventsList = document.getElementById("eventsList");
+    const transcriptStrip = document.getElementById("transcriptStrip");
+    const showZonesBox = document.getElementById("showZones");
+
+    let sessionData = null;
+    let slideImageObj = null;
+
+    imageInput.onchange = () => {
+      const file = imageInput.files[0];
+      document.getElementById("imageName").textContent = file?.name || "Choose...";
+      if (file) {
+        const previewUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          sessionData = null;
+          slideImageObj = img;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+          statusText.textContent = `Slide loaded (${file.name}). Select Teacher Audio and click Analyze & Sync.`;
+        };
+        img.src = previewUrl;
+      }
+    };
+    audioInput.onchange = () => {
+      const file = audioInput.files[0];
+      document.getElementById("audioName").textContent = file?.name || "Choose...";
+      if (file) {
+        audioPlayer.src = URL.createObjectURL(file);
+      }
+    };
+
+    function hydrateSession(data) {
+      sessionData = data;
+      slideImageObj = new Image();
+      slideImageObj.onload = () => drawFrame(0);
+      slideImageObj.src = sessionData.slide_url;
+
+      audioPlayer.src = sessionData.audio_url;
+      renderBtn.disabled = false;
+      applyEditsBtn.disabled = false;
+      downloadLink.style.display = "none";
+      renderEventsList();
+      renderTranscriptWords();
+      statusText.textContent = `Ready! ${sessionData.timeline.events.length} synced events (${sessionData.timeline.duration.toFixed(1)}s)`;
+    }
+
+    sampleBtn.onclick = async () => {
+      sampleBtn.disabled = true;
+      analyzeBtn.disabled = true;
+      statusText.textContent = "Loading PW Assignment Sample + Running Whisper ASR...";
+      const fd = new FormData();
+      fd.append("auto_crop", document.getElementById("autoCrop").checked);
+      fd.append("enable_diagram", document.getElementById("enableDiagram").checked);
+      try {
+        const res = await fetch("/api/load-sample", { method: "POST", body: fd });
+        if (!res.ok) throw new Error(await res.text());
+        hydrateSession(await res.json());
+      } catch (err) {
+        statusText.textContent = "Error: " + err.message;
+      } finally {
+        sampleBtn.disabled = false;
+        analyzeBtn.disabled = false;
+      }
+    };
+
+    analyzeBtn.onclick = async () => {
+      if (!imageInput.files[0]) {
+        alert("Please select a slide image first, or click 'Load PW Sample'.");
+        return;
+      }
+      analyzeBtn.disabled = true;
+      const hasAudio = Boolean(audioInput.files[0]);
+      statusText.textContent = hasAudio
+        ? "Running Whisper ASR + Spatial Layout + Stroke Synthesis..."
+        : "Reading Question (OCR) + Solving + Generating Teacher Voice...";
+
+      const fd = new FormData();
+      fd.append("image", imageInput.files[0]);
+      if (hasAudio) {
+        fd.append("audio", audioInput.files[0]);
+      }
+      fd.append("auto_crop", document.getElementById("autoCrop").checked);
+      fd.append("enable_diagram", document.getElementById("enableDiagram").checked);
+
+      try {
+        const res = await fetch("/api/analyze", { method: "POST", body: fd });
+        if (!res.ok) throw new Error(await res.text());
+        hydrateSession(await res.json());
+      } catch (err) {
+        statusText.textContent = "Error: " + err.message;
+      } finally {
+        analyzeBtn.disabled = false;
+      }
+    };
+
+    function renderTranscriptWords() {
+      transcriptStrip.innerHTML = "";
+      const words = sessionData.timeline.words || [];
+      if (!words.length) {
+        transcriptStrip.textContent = sessionData.timeline.transcript || "";
+        return;
+      }
+      words.forEach((w, idx) => {
+        const span = document.createElement("span");
+        span.className = "word";
+        span.id = `tr-w-${idx}`;
+        span.textContent = w.word;
+        span.onclick = () => {
+          audioPlayer.currentTime = w.start;
+          drawFrame(w.start);
+        };
+        transcriptStrip.appendChild(span);
+      });
+    }
+
+    function formatMathPreview(expr) {
+      if (!expr) return "";
+      return expr
+        .replace(/\\sqrt\{([^}]+)\}/g, "√($1)")
+        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1) / ($2)")
+        .replace(/_1/g, "₁")
+        .replace(/_2/g, "₂")
+        .replace(/\^2/g, "²")
+        .replace(/\^3/g, "³")
+        .replace(/-/g, "−");
+    }
+
+    function renderEventsList() {
+      eventsList.innerHTML = "";
+      sessionData.timeline.events.forEach((ev, idx) => {
+        const el = document.createElement("div");
+        el.className = "event-item";
+        el.id = `ev-card-${idx}`;
+        const hasText = ev.kind === "write_math" || ev.kind === "write_text" || Boolean(ev.content);
+        const contentBlock = hasText
+          ? `
+            <div class="field-group full">
+              <span class="field-label">Formula Preview &amp; Editor</span>
+              <div class="math-preview" id="math-prev-${idx}">${formatMathPreview(ev.content || "")}</div>
+              <textarea rows="2" data-idx="${idx}" data-field="content">${ev.content || ""}</textarea>
+            </div>
+          `
+          : `
+            <div class="field-group full">
+              <div class="shape-pill">Geometric stroke (${ev.kind}) — synced to audio</div>
+            </div>
+          `;
+
+        el.innerHTML = `
+          <div class="event-head">
+            <span>${ev.id}</span>
+            <span class="event-kind">${ev.kind}</span>
+          </div>
+          <div style="color:#94a3b8; margin-bottom:4px;">${ev.spoken_cue || ""}</div>
+          <div class="event-row">
+            <div class="field-group">
+              <span class="field-label">Start (s)</span>
+              <input type="number" step="0.1" value="${ev.t_start}" data-idx="${idx}" data-field="t_start" />
+            </div>
+            <div class="field-group">
+              <span class="field-label">End (s)</span>
+              <input type="number" step="0.1" value="${ev.t_end}" data-idx="${idx}" data-field="t_end" />
+            </div>
+            ${contentBlock}
+          </div>
+        `;
+        el.querySelectorAll("textarea[data-field='content']").forEach((ta) => {
+          ta.addEventListener("input", () => {
+            const prev = document.getElementById(`math-prev-${idx}`);
+            if (prev) prev.textContent = formatMathPreview(ta.value);
+          });
+        });
+        el.onclick = (e) => {
+          if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+            audioPlayer.currentTime = ev.t_start;
+            drawFrame(ev.t_start);
+          }
+        };
+        eventsList.appendChild(el);
+      });
+    }
+
+    applyEditsBtn.onclick = async () => {
+      if (!sessionData) return;
+      eventsList.querySelectorAll("input, textarea").forEach((inp) => {
+        const idx = Number(inp.dataset.idx);
+        const field = inp.dataset.field;
+        sessionData.timeline.events[idx][field] = field === "content" ? inp.value : Number(inp.value);
+      });
+      const res = await fetch("/api/preview-strokes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(sessionData.timeline),
+      });
+      const data = await res.json();
+      sessionData.event_strokes = data.event_strokes;
+      drawFrame(audioPlayer.currentTime);
+      statusText.textContent = "Timeline edits applied to live preview.";
+    };
+
+    renderBtn.onclick = async () => {
+      if (!sessionData) return;
+      renderBtn.disabled = true;
+      statusText.textContent = "Rendering 1280x720 MP4 with FFmpeg...";
+      try {
+        const res = await fetch(`/api/render/${sessionData.session_id}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(sessionData.timeline),
+        });
+        await res.json();
+        downloadLink.href = `/api/download/${sessionData.session_id}`;
+        downloadLink.style.display = "inline";
+        statusText.textContent = "MP4 rendered and ready for download!";
+      } finally {
+        renderBtn.disabled = false;
+      }
+    };
+
+    function drawFrame(t) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (slideImageObj) ctx.drawImage(slideImageObj, 0, 0, canvas.width, canvas.height);
+      if (!sessionData) return;
+
+      // Optional spatial zone overlay
+      if (showZonesBox.checked && sessionData.timeline.zones) {
+        ctx.save();
+        sessionData.timeline.zones.forEach((z) => {
+          ctx.strokeStyle = z.name === "work_area" ? "#5a4bda" : "#f59e0b";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.strokeRect(z.x * canvas.width, z.y * canvas.height, z.w * canvas.width, z.h * canvas.height);
+          ctx.fillStyle = z.name === "work_area" ? "rgba(90,75,218,0.12)" : "rgba(245,158,11,0.08)";
+          ctx.fillRect(z.x * canvas.width, z.y * canvas.height, z.w * canvas.width, z.h * canvas.height);
+        });
+        ctx.restore();
+      }
+
+      // Update live transcript word highlight
+      (sessionData.timeline.words || []).forEach((w, idx) => {
+        const el = document.getElementById(`tr-w-${idx}`);
+        if (!el) return;
+        el.classList.toggle("current", t >= w.start && t <= w.end);
+        el.classList.toggle("spoken", t > w.end);
+      });
+
+      let activeCursor = null;
+      sessionData.event_strokes.forEach((ev, idx) => {
+        const card = document.getElementById(`ev-card-${idx}`);
+        if (t < ev.t_start) {
+          if (card) card.classList.remove("active");
+          return;
+        }
+        let prog = 1.0;
+        if (t < ev.t_end) {
+          const raw = (t - ev.t_start) / Math.max(0.001, ev.t_end - ev.t_start);
+          prog = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, raw)));
+          if (card) card.classList.add("active");
+        } else {
+          if (card) card.classList.remove("active");
+        }
+
+        const totalLen = ev.strokes.reduce((a, s) => a + s.length, 0);
+        const target = prog * totalLen;
+        let acc = 0;
+
+        for (const s of ev.strokes) {
+          if (acc >= target) break;
+          const rem = target - acc;
+          ctx.save();
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = s.width_px;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.globalAlpha = s.alpha;
+          ctx.beginPath();
+
+          if (rem >= s.length) {
+            s.points.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
+            ctx.stroke();
+            ctx.restore();
+            acc += s.length;
+          } else {
+            let segAcc = 0;
+            ctx.moveTo(s.points[0][0], s.points[0][1]);
+            for (let i = 1; i < s.points.length; i++) {
+              const [x0, y0] = s.points[i - 1];
+              const [x1, y1] = s.points[i];
+              const sl = Math.hypot(x1 - x0, y1 - y0);
+              if (segAcc + sl <= rem) {
+                ctx.lineTo(x1, y1);
+                segAcc += sl;
+              } else {
+                const r = (rem - segAcc) / Math.max(1e-6, sl);
+                const cx = x0 + (x1 - x0) * r;
+                const cy = y0 + (y1 - y0) * r;
+                ctx.lineTo(cx, cy);
+                if (prog < 1 && ev.show_cursor) activeCursor = [cx, cy, ev.color];
+                break;
+              }
+            }
+            ctx.stroke();
+            ctx.restore();
+            break;
+          }
+        }
+      });
+
+      if (activeCursor) {
+        const [cx, cy, col] = activeCursor;
+        ctx.save();
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.25;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.95;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function tick() {
+      if (sessionData) drawFrame(audioPlayer.currentTime);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

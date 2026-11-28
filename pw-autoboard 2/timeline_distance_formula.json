@@ -1,0 +1,1078 @@
+{
+  "version": "1.0",
+  "width": 1280,
+  "height": 720,
+  "duration": 70.805,
+  "transcript": "Hello students. So the question reads as find the distance between the points a 1, 2 and 4, 6 options are 3 units, 4 units, 5 units and 6 units. We do that distance between 2 points is given as under root of x2 minus x1 whole square plus y2 minus y1 whole square. If there is z coordinate, we will also write plus z2 minus z1 whole square. So doing this calculation, we will get x2 as 4 and we will write as 4 minus 1 whole square plus y2 is 6. So we will write as 6 minus 2 whole square. So d comes out to be under root of 3 square plus 4 square, which will be equal to under root of 9 plus 16, which comes out to be under root 25. So the answer will be d is equal to 5 units. So option number c will be the answer. Thank you.",
+  "words": [
+    {
+      "word": "Hello",
+      "start": 0.53,
+      "end": 1.09
+    },
+    {
+      "word": "students.",
+      "start": 1.09,
+      "end": 1.45
+    },
+    {
+      "word": "So",
+      "start": 1.99,
+      "end": 2.11
+    },
+    {
+      "word": "the",
+      "start": 2.11,
+      "end": 2.23
+    },
+    {
+      "word": "question",
+      "start": 2.23,
+      "end": 2.49
+    },
+    {
+      "word": "reads",
+      "start": 2.49,
+      "end": 2.95
+    },
+    {
+      "word": "as",
+      "start": 2.95,
+      "end": 3.23
+    },
+    {
+      "word": "find",
+      "start": 3.23,
+      "end": 3.85
+    },
+    {
+      "word": "the",
+      "start": 3.85,
+      "end": 4.09
+    },
+    {
+      "word": "distance",
+      "start": 4.09,
+      "end": 4.41
+    },
+    {
+      "word": "between",
+      "start": 4.41,
+      "end": 4.79
+    },
+    {
+      "word": "the",
+      "start": 4.79,
+      "end": 5.07
+    },
+    {
+      "word": "points",
+      "start": 5.07,
+      "end": 5.35
+    },
+    {
+      "word": "a",
+      "start": 5.35,
+      "end": 5.71
+    },
+    {
+      "word": "1,",
+      "start": 5.71,
+      "end": 6.19
+    },
+    {
+      "word": "2",
+      "start": 6.53,
+      "end": 6.93
+    },
+    {
+      "word": "and",
+      "start": 6.93,
+      "end": 7.29
+    },
+    {
+      "word": "4,",
+      "start": 7.29,
+      "end": 7.69
+    },
+    {
+      "word": "6",
+      "start": 7.87,
+      "end": 8.31
+    },
+    {
+      "word": "options",
+      "start": 8.31,
+      "end": 8.75
+    },
+    {
+      "word": "are",
+      "start": 8.75,
+      "end": 9.13
+    },
+    {
+      "word": "3",
+      "start": 9.13,
+      "end": 9.57
+    },
+    {
+      "word": "units,",
+      "start": 9.57,
+      "end": 9.87
+    },
+    {
+      "word": "4",
+      "start": 9.93,
+      "end": 10.31
+    },
+    {
+      "word": "units,",
+      "start": 10.31,
+      "end": 10.67
+    },
+    {
+      "word": "5",
+      "start": 11.07,
+      "end": 11.09
+    },
+    {
+      "word": "units",
+      "start": 11.09,
+      "end": 11.45
+    },
+    {
+      "word": "and",
+      "start": 11.45,
+      "end": 11.81
+    },
+    {
+      "word": "6",
+      "start": 11.81,
+      "end": 12.23
+    },
+    {
+      "word": "units.",
+      "start": 12.23,
+      "end": 12.57
+    },
+    {
+      "word": "We",
+      "start": 13.33,
+      "end": 13.55
+    },
+    {
+      "word": "do",
+      "start": 13.55,
+      "end": 13.77
+    },
+    {
+      "word": "that",
+      "start": 13.77,
+      "end": 13.99
+    },
+    {
+      "word": "distance",
+      "start": 13.99,
+      "end": 14.49
+    },
+    {
+      "word": "between",
+      "start": 14.49,
+      "end": 14.81
+    },
+    {
+      "word": "2",
+      "start": 14.81,
+      "end": 15.27
+    },
+    {
+      "word": "points",
+      "start": 15.27,
+      "end": 15.69
+    },
+    {
+      "word": "is",
+      "start": 15.69,
+      "end": 16.03
+    },
+    {
+      "word": "given",
+      "start": 16.03,
+      "end": 16.27
+    },
+    {
+      "word": "as",
+      "start": 16.27,
+      "end": 16.61
+    },
+    {
+      "word": "under",
+      "start": 16.61,
+      "end": 17.07
+    },
+    {
+      "word": "root",
+      "start": 17.07,
+      "end": 17.29
+    },
+    {
+      "word": "of",
+      "start": 17.29,
+      "end": 17.55
+    },
+    {
+      "word": "x2",
+      "start": 17.55,
+      "end": 18.59
+    },
+    {
+      "word": "minus",
+      "start": 18.59,
+      "end": 18.91
+    },
+    {
+      "word": "x1",
+      "start": 18.91,
+      "end": 19.77
+    },
+    {
+      "word": "whole",
+      "start": 19.77,
+      "end": 20.19
+    },
+    {
+      "word": "square",
+      "start": 20.19,
+      "end": 20.49
+    },
+    {
+      "word": "plus",
+      "start": 20.49,
+      "end": 21.25
+    },
+    {
+      "word": "y2",
+      "start": 21.25,
+      "end": 22.31
+    },
+    {
+      "word": "minus",
+      "start": 22.31,
+      "end": 22.79
+    },
+    {
+      "word": "y1",
+      "start": 22.79,
+      "end": 23.45
+    },
+    {
+      "word": "whole",
+      "start": 23.45,
+      "end": 24.07
+    },
+    {
+      "word": "square.",
+      "start": 24.07,
+      "end": 24.41
+    },
+    {
+      "word": "If",
+      "start": 24.41,
+      "end": 25.31
+    },
+    {
+      "word": "there",
+      "start": 25.31,
+      "end": 25.55
+    },
+    {
+      "word": "is",
+      "start": 25.55,
+      "end": 25.67
+    },
+    {
+      "word": "z",
+      "start": 25.67,
+      "end": 25.89
+    },
+    {
+      "word": "coordinate,",
+      "start": 25.89,
+      "end": 26.23
+    },
+    {
+      "word": "we",
+      "start": 26.57,
+      "end": 26.61
+    },
+    {
+      "word": "will",
+      "start": 26.61,
+      "end": 26.75
+    },
+    {
+      "word": "also",
+      "start": 26.75,
+      "end": 27.01
+    },
+    {
+      "word": "write",
+      "start": 27.01,
+      "end": 27.23
+    },
+    {
+      "word": "plus",
+      "start": 27.23,
+      "end": 27.51
+    },
+    {
+      "word": "z2",
+      "start": 27.51,
+      "end": 27.99
+    },
+    {
+      "word": "minus",
+      "start": 27.99,
+      "end": 28.25
+    },
+    {
+      "word": "z1",
+      "start": 28.25,
+      "end": 28.85
+    },
+    {
+      "word": "whole",
+      "start": 28.85,
+      "end": 29.11
+    },
+    {
+      "word": "square.",
+      "start": 29.11,
+      "end": 29.35
+    },
+    {
+      "word": "So",
+      "start": 30.01,
+      "end": 30.25
+    },
+    {
+      "word": "doing",
+      "start": 30.25,
+      "end": 30.55
+    },
+    {
+      "word": "this",
+      "start": 30.55,
+      "end": 30.87
+    },
+    {
+      "word": "calculation,",
+      "start": 30.87,
+      "end": 31.27
+    },
+    {
+      "word": "we",
+      "start": 31.91,
+      "end": 32.03
+    },
+    {
+      "word": "will",
+      "start": 32.03,
+      "end": 32.29
+    },
+    {
+      "word": "get",
+      "start": 32.29,
+      "end": 32.49
+    },
+    {
+      "word": "x2",
+      "start": 32.49,
+      "end": 33.27
+    },
+    {
+      "word": "as",
+      "start": 33.27,
+      "end": 33.55
+    },
+    {
+      "word": "4",
+      "start": 33.55,
+      "end": 34.49
+    },
+    {
+      "word": "and",
+      "start": 34.49,
+      "end": 35.25
+    },
+    {
+      "word": "we",
+      "start": 35.25,
+      "end": 35.61
+    },
+    {
+      "word": "will",
+      "start": 35.61,
+      "end": 35.75
+    },
+    {
+      "word": "write",
+      "start": 35.75,
+      "end": 35.93
+    },
+    {
+      "word": "as",
+      "start": 35.93,
+      "end": 36.19
+    },
+    {
+      "word": "4",
+      "start": 36.19,
+      "end": 36.73
+    },
+    {
+      "word": "minus",
+      "start": 36.73,
+      "end": 37.27
+    },
+    {
+      "word": "1",
+      "start": 37.27,
+      "end": 37.71
+    },
+    {
+      "word": "whole",
+      "start": 37.71,
+      "end": 38.43
+    },
+    {
+      "word": "square",
+      "start": 38.43,
+      "end": 38.81
+    },
+    {
+      "word": "plus",
+      "start": 38.81,
+      "end": 39.65
+    },
+    {
+      "word": "y2",
+      "start": 39.65,
+      "end": 40.59
+    },
+    {
+      "word": "is",
+      "start": 40.59,
+      "end": 40.81
+    },
+    {
+      "word": "6.",
+      "start": 40.81,
+      "end": 41.19
+    },
+    {
+      "word": "So",
+      "start": 41.61,
+      "end": 41.69
+    },
+    {
+      "word": "we",
+      "start": 41.69,
+      "end": 41.83
+    },
+    {
+      "word": "will",
+      "start": 41.83,
+      "end": 41.97
+    },
+    {
+      "word": "write",
+      "start": 41.97,
+      "end": 42.17
+    },
+    {
+      "word": "as",
+      "start": 42.17,
+      "end": 42.37
+    },
+    {
+      "word": "6",
+      "start": 42.37,
+      "end": 42.77
+    },
+    {
+      "word": "minus",
+      "start": 42.77,
+      "end": 43.29
+    },
+    {
+      "word": "2",
+      "start": 43.29,
+      "end": 43.67
+    },
+    {
+      "word": "whole",
+      "start": 43.67,
+      "end": 44.23
+    },
+    {
+      "word": "square.",
+      "start": 44.23,
+      "end": 44.55
+    },
+    {
+      "word": "So",
+      "start": 44.99,
+      "end": 45.15
+    },
+    {
+      "word": "d",
+      "start": 45.15,
+      "end": 45.37
+    },
+    {
+      "word": "comes",
+      "start": 45.37,
+      "end": 45.73
+    },
+    {
+      "word": "out",
+      "start": 45.73,
+      "end": 46.05
+    },
+    {
+      "word": "to",
+      "start": 46.05,
+      "end": 46.25
+    },
+    {
+      "word": "be",
+      "start": 46.25,
+      "end": 46.47
+    },
+    {
+      "word": "under",
+      "start": 46.47,
+      "end": 46.89
+    },
+    {
+      "word": "root",
+      "start": 46.89,
+      "end": 47.19
+    },
+    {
+      "word": "of",
+      "start": 47.19,
+      "end": 47.49
+    },
+    {
+      "word": "3",
+      "start": 47.49,
+      "end": 48.77
+    },
+    {
+      "word": "square",
+      "start": 48.77,
+      "end": 49.15
+    },
+    {
+      "word": "plus",
+      "start": 49.15,
+      "end": 49.89
+    },
+    {
+      "word": "4",
+      "start": 49.89,
+      "end": 50.65
+    },
+    {
+      "word": "square,",
+      "start": 50.65,
+      "end": 51.33
+    },
+    {
+      "word": "which",
+      "start": 51.33,
+      "end": 52.23
+    },
+    {
+      "word": "will",
+      "start": 52.23,
+      "end": 52.47
+    },
+    {
+      "word": "be",
+      "start": 52.47,
+      "end": 52.67
+    },
+    {
+      "word": "equal",
+      "start": 52.67,
+      "end": 52.93
+    },
+    {
+      "word": "to",
+      "start": 52.93,
+      "end": 53.17
+    },
+    {
+      "word": "under",
+      "start": 53.17,
+      "end": 53.41
+    },
+    {
+      "word": "root",
+      "start": 53.41,
+      "end": 53.73
+    },
+    {
+      "word": "of",
+      "start": 53.73,
+      "end": 53.99
+    },
+    {
+      "word": "9",
+      "start": 53.99,
+      "end": 54.81
+    },
+    {
+      "word": "plus",
+      "start": 54.81,
+      "end": 55.55
+    },
+    {
+      "word": "16,",
+      "start": 55.55,
+      "end": 56.19
+    },
+    {
+      "word": "which",
+      "start": 56.65,
+      "end": 56.93
+    },
+    {
+      "word": "comes",
+      "start": 56.93,
+      "end": 57.21
+    },
+    {
+      "word": "out",
+      "start": 57.21,
+      "end": 57.53
+    },
+    {
+      "word": "to",
+      "start": 57.53,
+      "end": 57.73
+    },
+    {
+      "word": "be",
+      "start": 57.73,
+      "end": 57.91
+    },
+    {
+      "word": "under",
+      "start": 57.91,
+      "end": 58.23
+    },
+    {
+      "word": "root",
+      "start": 58.23,
+      "end": 58.59
+    },
+    {
+      "word": "25.",
+      "start": 58.59,
+      "end": 59.11
+    },
+    {
+      "word": "So",
+      "start": 60.09,
+      "end": 60.13
+    },
+    {
+      "word": "the",
+      "start": 60.13,
+      "end": 60.35
+    },
+    {
+      "word": "answer",
+      "start": 60.35,
+      "end": 60.63
+    },
+    {
+      "word": "will",
+      "start": 60.63,
+      "end": 60.95
+    },
+    {
+      "word": "be",
+      "start": 60.95,
+      "end": 61.11
+    },
+    {
+      "word": "d",
+      "start": 61.11,
+      "end": 61.33
+    },
+    {
+      "word": "is",
+      "start": 61.33,
+      "end": 61.63
+    },
+    {
+      "word": "equal",
+      "start": 61.63,
+      "end": 61.99
+    },
+    {
+      "word": "to",
+      "start": 61.99,
+      "end": 62.27
+    },
+    {
+      "word": "5",
+      "start": 62.27,
+      "end": 63.33
+    },
+    {
+      "word": "units.",
+      "start": 63.33,
+      "end": 63.99
+    },
+    {
+      "word": "So",
+      "start": 64.99,
+      "end": 65.31
+    },
+    {
+      "word": "option",
+      "start": 65.31,
+      "end": 65.63
+    },
+    {
+      "word": "number",
+      "start": 65.63,
+      "end": 66.03
+    },
+    {
+      "word": "c",
+      "start": 66.03,
+      "end": 66.59
+    },
+    {
+      "word": "will",
+      "start": 66.59,
+      "end": 66.87
+    },
+    {
+      "word": "be",
+      "start": 66.87,
+      "end": 67.09
+    },
+    {
+      "word": "the",
+      "start": 67.09,
+      "end": 67.27
+    },
+    {
+      "word": "answer.",
+      "start": 67.27,
+      "end": 68.09
+    },
+    {
+      "word": "Thank",
+      "start": 69.31,
+      "end": 69.39
+    },
+    {
+      "word": "you.",
+      "start": 69.39,
+      "end": 69.73
+    }
+  ],
+  "zones": [
+    {
+      "name": "logo",
+      "x": 0.84375,
+      "y": 0.0,
+      "w": 0.15625,
+      "h": 0.26666666666666666
+    },
+    {
+      "name": "question",
+      "x": 0.01640625,
+      "y": 0.09305555555555556,
+      "w": 0.69140625,
+      "h": 0.0625
+    },
+    {
+      "name": "option_A",
+      "x": 0.01484375,
+      "y": 0.19722222222222222,
+      "w": 0.13984375,
+      "h": 0.059722222222222225
+    },
+    {
+      "name": "option_B",
+      "x": 0.01484375,
+      "y": 0.2722222222222222,
+      "w": 0.1390625,
+      "h": 0.059722222222222225
+    },
+    {
+      "name": "option_C",
+      "x": 0.01484375,
+      "y": 0.3472222222222222,
+      "w": 0.13984375,
+      "h": 0.059722222222222225
+    },
+    {
+      "name": "option_D",
+      "x": 0.01484375,
+      "y": 0.4222222222222222,
+      "w": 0.140625,
+      "h": 0.059722222222222225
+    },
+    {
+      "name": "work_area",
+      "x": 0.34,
+      "y": 0.27,
+      "w": 0.61,
+      "h": 0.65
+    }
+  ],
+  "events": [
+    {
+      "id": "read_question",
+      "t_start": 2.23,
+      "t_end": 3.45,
+      "kind": "underline",
+      "x": 0.03640625,
+      "y": 0.16355555555555557,
+      "x2": 0.6041015624999999,
+      "y2": 0.16355555555555557,
+      "scale": 0.036,
+      "content": "",
+      "style": {
+        "color": "#c93b2b",
+        "width": 0.0025,
+        "jitter": 0.0005,
+        "slant": 0.0,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "reading the question"
+    },
+    {
+      "id": "step_1_formula",
+      "t_start": 13.99,
+      "t_end": 17.79,
+      "kind": "write_math",
+      "x": 0.34,
+      "y": 0.30000000000000004,
+      "x2": null,
+      "y2": null,
+      "scale": 0.04,
+      "content": "d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}",
+      "style": {
+        "color": "#22262c",
+        "width": 0.0029,
+        "jitter": 0.0007,
+        "slant": 0.08,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "distance between two points is given as under root of (x2 - x1)^2 + (y2 - y1)^2"
+    },
+    {
+      "id": "step_1b_z_note",
+      "t_start": 25.31,
+      "t_end": 26.71,
+      "kind": "write_math",
+      "x": 0.38,
+      "y": 0.385,
+      "x2": null,
+      "y2": null,
+      "scale": 0.027,
+      "content": "(+ (z_2 - z_1)^2  for 3D)",
+      "style": {
+        "color": "#4b5563",
+        "width": 0.0024,
+        "jitter": 0.0006,
+        "slant": 0.07,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "if there is z coordinate we will also write + (z2 - z1)^2"
+    },
+    {
+      "id": "step_2_substitute",
+      "t_start": 30.01,
+      "t_end": 40.99,
+      "kind": "write_math",
+      "x": 0.34,
+      "y": 0.46,
+      "x2": null,
+      "y2": null,
+      "scale": 0.04,
+      "content": "d = \\sqrt{(4 - 1)^2 + (6 - 2)^2}",
+      "style": {
+        "color": "#22262c",
+        "width": 0.0029,
+        "jitter": 0.0007,
+        "slant": 0.08,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "(4 - 1)^2 + (6 - 2)^2"
+    },
+    {
+      "id": "step_3_squares",
+      "t_start": 47.19,
+      "t_end": 49.45,
+      "kind": "write_math",
+      "x": 0.375,
+      "y": 0.5700000000000001,
+      "x2": null,
+      "y2": null,
+      "scale": 0.04,
+      "content": "= \\sqrt{3^2 + 4^2}",
+      "style": {
+        "color": "#22262c",
+        "width": 0.0029,
+        "jitter": 0.0007,
+        "slant": 0.08,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "under root of 3^2 + 4^2"
+    },
+    {
+      "id": "step_4_sum",
+      "t_start": 53.41,
+      "t_end": 55.31,
+      "kind": "write_math",
+      "x": 0.375,
+      "y": 0.67,
+      "x2": null,
+      "y2": null,
+      "scale": 0.04,
+      "content": "= \\sqrt{9 + 16}",
+      "style": {
+        "color": "#22262c",
+        "width": 0.0029,
+        "jitter": 0.0007,
+        "slant": 0.08,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "equal to under root of 9 + 16"
+    },
+    {
+      "id": "step_5_root_sum",
+      "t_start": 57.73,
+      "t_end": 59.23,
+      "kind": "write_math",
+      "x": 0.6100000000000001,
+      "y": 0.67,
+      "x2": null,
+      "y2": null,
+      "scale": 0.04,
+      "content": "= \\sqrt{25}",
+      "style": {
+        "color": "#22262c",
+        "width": 0.0029,
+        "jitter": 0.0007,
+        "slant": 0.08,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "comes out to be under root 25"
+    },
+    {
+      "id": "step_6_arrow",
+      "t_start": 61.33,
+      "t_end": 61.88,
+      "kind": "arrow",
+      "x": 0.42000000000000004,
+      "y": 0.77,
+      "x2": 0.49,
+      "y2": 0.77,
+      "scale": 0.036,
+      "content": "",
+      "style": {
+        "color": "#22262c",
+        "width": 0.0029,
+        "jitter": 0.0007,
+        "slant": 0.07,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "so the answer will be"
+    },
+    {
+      "id": "step_6_answer",
+      "t_start": 61.78,
+      "t_end": 63.13,
+      "kind": "write_math",
+      "x": 0.51,
+      "y": 0.76,
+      "x2": null,
+      "y2": null,
+      "scale": 0.042,
+      "content": "d = 5 units",
+      "style": {
+        "color": "#22262c",
+        "width": 0.0029,
+        "jitter": 0.0007,
+        "slant": 0.08,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "d = 5 units"
+    },
+    {
+      "id": "step_6_box",
+      "t_start": 63.18,
+      "t_end": 63.88,
+      "kind": "box_answer",
+      "x": 0.495,
+      "y": 0.74,
+      "x2": 0.7150000000000001,
+      "y2": 0.825,
+      "scale": 0.036,
+      "content": "",
+      "style": {
+        "color": "#22262c",
+        "width": 0.0029,
+        "jitter": 0.0007,
+        "slant": 0.07,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "final answer boxed"
+    },
+    {
+      "id": "step_7_tick_c",
+      "t_start": 63.98,
+      "t_end": 65.63,
+      "kind": "tick_option",
+      "x": 0.1696875,
+      "y": 0.3770833333333333,
+      "x2": null,
+      "y2": null,
+      "scale": 0.045,
+      "content": "",
+      "style": {
+        "color": "#22262c",
+        "width": 0.0032,
+        "jitter": 0.0005,
+        "slant": 0.0,
+        "alpha": 0.95,
+        "show_cursor": false
+      },
+      "spoken_cue": "option C is the answer"
+    }
+  ]
+}
